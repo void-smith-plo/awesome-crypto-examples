@@ -31,12 +31,15 @@ async function start() {
   });
 
   console.log(
-    `Your approximate latency to exchange server: ${timeDifference}ms.`,
+    `Your approximate latency to exchange server: 
+    One way: ${estimatedOneWayLatency}ms.
+    Round trip: ${roundTripTime}ms.
+    `,
   );
 
   if (timeDifference > 500) {
     console.warn(
-      `WARNING! Time difference is greater than 500ms. It is currently ${timeDifference}ms.
+      `WARNING! Time difference between server and client clock is greater than 500ms. It is currently ${timeDifference}ms.
       Consider adjusting your system clock to avoid unwanted clock sync errors!
       Visit https://github.com/tiagosiebler/awesome-crypto-examples/wiki/Timestamp-for-this-request-is-outside-of-the-recvWindow for more information`,
     );
